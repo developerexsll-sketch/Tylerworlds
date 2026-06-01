@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXSLL · Consultoria Empresarial & Tecnológica</title>
+  <meta name="description" content="Consultoria empresarial e tecnológica de alto impacto. Transformamos negócios com estratégia, tecnologia e inovação." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0a0a0f;
+      --paper: #f5f3ee;
+      --accent: #e8460a;
+      --accent2: #1a4fff;
+      --muted: #8a8880;
+      --border: #d6d2c8;
+      --card-bg: #ffffff;
+      --mono: 'DM Mono', monospace;
+      --display: 'Syne', sans-serif;
+      --body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(245,243,238,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--ink) !important;
+      color: var(--paper) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--accent) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 3rem;
+    }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 2rem;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 28rem;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.9rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      transition: all 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.9rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.5;
+    }
+
+    .hero-blob {
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #e8460a22, #1a4fff11 60%, transparent 80%);
+      position: absolute;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .hero-code {
+      position: relative;
+      background: var(--ink);
+      color: #a8ff78;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.9;
+      padding: 2.5rem;
+      border-radius: 4px;
+      width: 340px;
+      box-shadow: 24px 24px 0 var(--accent);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .code-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem;
+      left: 3rem;
+      display: flex;
+      gap: 3rem;
+    }
+
+    .stat-item { }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .stat-num span { color: var(--accent); }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 6rem 3rem; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-label::before {
+      content: '//';
+      opacity: 0.4;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    #about h2 { color: var(--paper); }
+    #about .section-label { color: #a8ff78; }
+
+    .about-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #b0ada8;
+      margin-bottom: 2rem;
+    }
+
+    .about-body strong { color: var(--paper); }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .service-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #ffffff14;
+    }
+
+    .service-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      min-width: 2.5rem;
+      margin-top: 0.15rem;
+    }
+
+    .service-title {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--paper);
+      margin-bottom: 0.25rem;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: #7a7870;
+    }
+
+    /* ── TECH STACK ── */
+    #stack {
+      background: var(--paper);
+    }
+
+    .stack-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .stack-desc {
+      max-width: 28rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .tech-card {
+      background: var(--card-bg);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: background 0.2s, transform 0.2s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .tech-card:hover { background: #faf9f6; transform: translateY(-2px); }
+    .tech-card:hover::after { transform: scaleX(1); }
+
+    .tech-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .tech-name {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .tech-type {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tech-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── PROCESS ── */
+    #process {
+      background: #0f0f14;
+      color: var(--paper);
+    }
+
+    #process h2 { color: var(--paper); }
+    #process .section-label { color: #a8ff78; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      margin-top: 3.5rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: 3rem;
+      right: 3rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      z-index: 0;
+    }
+
+    .process-step {
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-dot {
+      width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-bottom: 1.5rem;
+      border: 3px solid #0f0f14;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-title {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--paper);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: #6a6860;
+      line-height: 1.6;
+    }
+
+    /* ── NEWSLETTER ── */
+    #newsletter {
+      background: var(--accent);
+      padding: 5rem 3rem;
+    }
+
+    .newsletter-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #newsletter h2 {
+      color: var(--paper);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 0.75rem;
+    }
+
+    #newsletter .section-label {
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+    }
+
+    #newsletter .section-label::before { color: rgba(255,255,255,0.4); }
+
+    .nl-desc {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .nl-form {
+      display: flex;
+      gap: 0;
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .nl-input {
+      flex: 1;
+      padding: 1rem 1.25rem;
+      border: 2px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.15);
+      color: var(--paper);
+      font-family: var(--body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .nl-input::placeholder { color: rgba(255,255,255,0.5); }
+    .nl-input:focus { border-color: rgba(255,255,255,0.8); }
+
+    .nl-btn {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1rem 1.75rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .nl-btn:hover { background: #2a2a2f; }
+
+    .nl-note {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--paper);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: flex-start;
+    }
+
+    .contact-info {}
+
+    .contact-info h2 { margin-bottom: 1rem; }
+
+    .contact-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .contact-icon {
+      font-size: 1.25rem;
+      min-width: 1.5rem;
+    }
+
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .contact-value a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover { color: var(--accent); }
+
+    /* ── FORM ── */
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-family: var(--body);
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--ink);
+    }
+
+    .form-group textarea { min-height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover { background: var(--accent); }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success h3 { font-family: var(--display); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .form-success p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .footer-brand .nav-logo { margin-bottom: 0.75rem; display: block; }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: #6a6860;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-heading {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6a6860;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: #9a9890;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--paper); }
+
+    .footer-bottom {
+      background: #060609;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: #4a4840;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-made {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: #4a4840;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-made span { color: var(--accent); }
+
+    /* ── WHATSAPP FAB ── */
+    .wa-fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      align-items: flex-end;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 0.7rem 1.1rem;
+      border-radius: 40px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .wa-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+    }
+
+    .wa-icon { font-size: 1.1rem; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; min-height: auto; padding: 6rem 0 4rem; }
+      .hero-left { padding: 2rem 1.5rem; }
+      .hero-right { height: 280px; }
+      .hero-code { width: 260px; font-size: 0.72rem; padding: 1.5rem; }
+      .hero-stats { bottom: 1.5rem; left: 1.5rem; gap: 2rem; }
+      section { padding: 4rem 1.5rem; }
+      #about { grid-template-columns: 1fr; gap: 2.5rem; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      footer { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1rem 1.5rem; }
+      .process-steps::before { display: none; }
+      .process-step { padding: 0; margin-bottom: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">EX<span>S</span>LL</a>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#stack">Tecnologias</a></li>
+    <li><a href="#process">Processo</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li><a href="#contact" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-label">Consultoria Empresarial &amp; Tecnológica</div>
+    <h1>Negócios que<br/>escalam com<br/><em>tecnologia.</em></h1>
+    <p class="hero-desc">
+      Estratégia, arquitetura de software e inovação para empresas que querem crescer com consistência e inteligência.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">→ Fale Conosco</a>
+      <a href="#stack" class="btn-outline">Ver Tecnologias</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-grid"></div>
+    <div class="hero-blob"></div>
+    <div class="hero-code">
+      <div style="margin-bottom:1rem">
+        <span class="code-dot" style="background:#ff5f57"></span>
+        <span class="code-dot" style="background:#febc2e"></span>
+        <span class="code-dot" style="background:#28c840"></span>
+      </div>
+<span style="color:#7a8fff">const</span> exsll = {<br/>
+&nbsp;&nbsp;missao: <span style="color:#ffd27a">"escalar seu negócio"</span>,<br/>
+&nbsp;&nbsp;foco: [<span style="color:#a8ff78">"tech"</span>, <span style="color:#a8ff78">"estratégia"</span>],<br/>
+&nbsp;&nbsp;resultado: <span style="color:#ff7a7a">true</span>,<br/>
+&nbsp;&nbsp;contato: <span style="color:#ffd27a">"→ agora"</span><br/>
+}
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">10<span>+</span></div>
+      <div class="stat-label">Anos de mercado</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Projetos entregues</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Satisfação</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">Sobre nós</div>
+    <h2>Consultoria que<br/>une estratégia<br/>e código.</h2>
+  </div>
+  <div class="reveal">
+    <p class="about-body">
+      A <strong>EXSLL</strong> nasceu da combinação de experiência empresarial com profundidade técnica. Atuamos no cruzamento entre <strong>gestão de negócios</strong> e <strong>engenharia de software</strong>, entregando soluções que realmente funcionam — do diagnóstico ao deploy.
+    </p>
+    <p class="about-body">
+      Não vendemos projetos. Construímos parcerias com empresas que querem crescer de forma inteligente, escalável e sustentável.
+    </p>
+    <div class="services-list">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <div>
+          <div class="service-title">Consultoria Empresarial</div>
+          <div class="service-desc">Diagnóstico, estratégia, processos e gestão orientada a resultados.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <div>
+          <div class="service-title">Arquitetura de Software</div>
+          <div class="service-desc">Sistemas robustos, escaláveis e alinhados ao seu negócio.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <div>
+          <div class="service-title">Desenvolvimento & Integração</div>
+          <div class="service-desc">APIs, automações, cloud, integrações e produtos digitais.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <div>
+          <div class="service-title">Transformação Digital</div>
+          <div class="service-desc">Modernização de legado, cultura de dados e IA aplicada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="stack-header">
+    <div>
+      <div class="section-label">Stack Tecnológico</div>
+      <h2>Tecnologias que<br/>dominamos.</h2>
+    </div>
+    <p class="stack-desc reveal">Do frontend ao backend, da nuvem à IA — trabalhamos com as melhores ferramentas para cada desafio.</p>
+  </div>
+
+  <div class="tech-grid reveal">
+
+    <div class="tech-card">
+      <div class="tech-icon">⚛️</div>
+      <div class="tech-type">Frontend</div>
+      <div class="tech-name">React / Next.js</div>
+      <div class="tech-desc">SPAs e SSR de alta performance com ecossistema moderno.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🟨</div>
+      <div class="tech-type">Linguagem</div>
+      <div class="tech-name">JavaScript / TypeScript</div>
+      <div class="tech-desc">Fullstack tipado, seguro e produtivo do front ao back.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🐍</div>
+      <div class="tech-type">Linguagem</div>
+      <div class="tech-name">Python</div>
+      <div class="tech-desc">Automações, APIs, ciência de dados e IA com alto nível de abstração.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">☕</div>
+      <div class="tech-type">Backend</div>
+      <div class="tech-name">Java / Spring</div>
+      <div class="tech-desc">Sistemas corporativos robustos e microsserviços enterprise.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🟢</div>
+      <div class="tech-type">Runtime</div>
+      <div class="tech-name">Node.js</div>
+      <div class="tech-desc">APIs rápidas, event-driven e real-time com ecossistema NPM.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🐘</div>
+      <div class="tech-type">Banco de Dados</div>
+      <div class="tech-name">PostgreSQL</div>
+      <div class="tech-desc">Banco relacional robusto com suporte avançado a JSON e extensões.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🍃</div>
+      <div class="tech-type">Banco de Dados</div>
+      <div class="tech-name">MongoDB</div>
+      <div class="tech-desc">NoSQL flexível para dados não estruturados e alta escala.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">☁️</div>
+      <div class="tech-type">Cloud</div>
+      <div class="tech-name">AWS / GCP / Azure</div>
+      <div class="tech-desc">Infraestrutura cloud multi-provider com foco em custo e performance.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🐳</div>
+      <div class="tech-type">DevOps</div>
+      <div class="tech-name">Docker / Kubernetes</div>
+      <div class="tech-desc">Containerização e orquestração para ambientes escaláveis.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">⚡</div>
+      <div class="tech-type">Edge / Deploy</div>
+      <div class="tech-name">Cloudflare</div>
+      <div class="tech-desc">Workers, Pages e R2 para aplicações edge-first globais.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🤖</div>
+      <div class="tech-type">Inteligência Artificial</div>
+      <div class="tech-name">LLMs & AI APIs</div>
+      <div class="tech-desc">Integração com OpenAI, Claude, Gemini e modelos open-source.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🔄</div>
+      <div class="tech-type">Integração</div>
+      <div class="tech-name">REST / GraphQL / gRPC</div>
+      <div class="tech-desc">APIs modernas e contratos bem definidos entre sistemas.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">📊</div>
+      <div class="tech-type">Dados</div>
+      <div class="tech-name">Data Engineering</div>
+      <div class="tech-desc">Pipelines, ETL, warehouses e dashboards analíticos.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🔐</div>
+      <div class="tech-type">Segurança</div>
+      <div class="tech-name">Cybersecurity</div>
+      <div class="tech-desc">Segurança de aplicações, LGPD, gestão de acessos e compliance.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">📱</div>
+      <div class="tech-type">Mobile</div>
+      <div class="tech-name">React Native / Flutter</div>
+      <div class="tech-desc">Apps multiplataforma com experiência nativa de alta qualidade.</div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-icon">🔁</div>
+      <div class="tech-type">CI/CD</div>
+      <div class="tech-name">GitHub Actions / GitLab CI</div>
+      <div class="tech-desc">Automação de build, testes e deploy contínuo.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal">
+    <div class="section-label">Metodologia</div>
+    <h2>Como trabalhamos.</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">01</div>
+      <div class="step-title">Diagnóstico</div>
+      <div class="step-desc">Entendemos profundamente seu negócio, dores, metas e contexto tecnológico atual.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-dot" style="background:var(--accent2)"></div>
+      <div class="step-num">02</div>
+      <div class="step-title">Estratégia</div>
+      <div class="step-desc">Desenhamos um roadmap claro com prioridades, métricas e expectativas alinhadas.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">03</div>
+      <div class="step-title">Execução</div>
+      <div class="step-desc">Desenvolvimento iterativo com entregas frequentes, feedback e transparência total.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-dot" style="background:var(--accent2)"></div>
+      <div class="step-num">04</div>
+      <div class="step-title">Escala</div>
+      <div class="step-desc">Otimização, monitoramento e evolução contínua do que foi construído.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="section-label">Newsletter</div>
+    <h2>Insights de tecnologia<br/>e negócios.</h2>
+    <p class="nl-desc">Receba análises, tendências e boas práticas diretamente na sua caixa de entrada. Sem spam, só conteúdo que vale a pena.</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="seu@email.com" id="nlEmail" />
+      <button class="nl-btn" onclick="subscribeNL()">Inscrever →</button>
+    </div>
+    <div class="nl-note" id="nlMsg">Enviamos uma edição por semana. Cancele quando quiser.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Contato</div>
+    <h2>Vamos conversar<br/>sobre seu projeto.</h2>
+    <p class="contact-desc">Estamos prontos para entender seu desafio e propor a melhor solução. Resposta em até 24h.</p>
+
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">E-mail Comercial</div>
+          <div class="contact-value"><a href="mailto:comercial.exsll@gmail.com">comercial.exsll@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💻</div>
+        <div>
+          <div class="contact-label">E-mail Técnico / Dev</div>
+          <div class="contact-value"><a href="mailto:developer.exsll@gmail.com">developer.exsll@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">WhatsApp Comercial</div>
+          <div class="contact-value"><a href="https://wa.me/5511932141769" target="_blank">(11) 9 2141-7691</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">WhatsApp Dev</div>
+          <div class="contact-value"><a href="https://wa.me/5511934768763" target="_blank">(11) 9 3476-8763</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal" id="contactFormWrap">
+    <div class="form-title">Enviar mensagem</div>
+    <div class="form-subtitle">// preencha o formulário abaixo</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome *</label>
+        <input type="text" id="fName" placeholder="Seu nome" />
+      </div>
+      <div class="form-group">
+        <label>Empresa</label>
+        <input type="text" id="fCompany" placeholder="Sua empresa" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>E-mail *</label>
+      <input type="email" id="fEmail" placeholder="seu@email.com" />
+    </div>
+    <div class="form-group">
+      <label>Telefone / WhatsApp</label>
+      <input type="tel" id="fPhone" placeholder="(11) 9 0000-0000" />
+    </div>
+    <div class="form-group">
+      <label>Tipo de consultoria</label>
+      <select id="fType">
+        <option value="">Selecione...</option>
+        <option>Consultoria Empresarial</option>
+        <option>Arquitetura de Software</option>
+        <option>Desenvolvimento Web / Mobile</option>
+        <option>Integração & APIs</option>
+        <option>Cloud & DevOps</option>
+        <option>Inteligência Artificial</option>
+        <option>Transformação Digital</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mensagem *</label>
+      <textarea id="fMsg" placeholder="Descreva brevemente seu projeto ou desafio..."></textarea>
+    </div>
+    <button class="form-submit" id="submitBtn" onclick="submitForm()">Enviar mensagem →</button>
+
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✅</div>
+      <h3>Mensagem enviada!</h3>
+      <p>Retornaremos em até 24 horas. Obrigado pelo contato!</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a class="nav-logo" href="#hero">EX<span style="color:var(--accent)">S</span>LL</a>
+    <p class="footer-tagline">Consultoria empresarial e tecnológica para empresas que querem crescer com inteligência.</p>
+  </div>
+  <div>
+    <div class="footer-heading">Navegação</div>
+    <ul class="footer-links">
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#stack">Tecnologias</a></li>
+      <li><a href="#process">Processo</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Contato</div>
+    <ul class="footer-links">
+      <li><a href="mailto:comercial.exsll@gmail.com">comercial.exsll@gmail.com</a></li>
+      <li><a href="mailto:developer.exsll@gmail.com">developer.exsll@gmail.com</a></li>
+      <li><a href="https://wa.me/5511921417691" target="_blank">WhatsApp Comercial</a></li>
+      <li><a href="https://wa.me/5511934768763" target="_blank">WhatsApp Dev</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2024 EXSLL Consultoria. Todos os direitos reservados.</span>
+  <span class="footer-made">Feito com <span>♥</span> e muito café.</span>
+</div>
+
+<!-- WHATSAPP FAB -->
+<div class="wa-fab">
+  <a class="wa-btn" href="https://wa.me/5511921417691" target="_blank">
+    <span class="wa-icon">💬</span> Comercial
+  </a>
+  <a class="wa-btn" href="https://wa.me/5511934768763" target="_blank" style="background:#1da462;box-shadow:0 4px 20px rgba(29,164,98,0.3)">
+    <span class="wa-icon">💻</span> Dev
+  </a>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+
+  // Newsletter
+  // ── NEWSLETTER ──────────────────────────────────────────
+  async function subscribeNL() {
+    const emailEl = document.getElementById('nlEmail');
+    const msgEl   = document.getElementById('nlMsg');
+    const btn     = document.querySelector('.nl-btn');
+    const email   = emailEl.value.trim();
+
+    if (!email || !email.includes('@')) {
+      msgEl.textContent = '⚠ Por favor insira um e-mail válido.';
+      return;
+    }
+
+    btn.textContent = 'Enviando…';
+    btn.disabled = true;
+
+    try {
+      const res  = await fetch('/functions/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        msgEl.textContent = '✅ Inscrito com sucesso! Bem-vindo(a).';
+        emailEl.value    = '';
+        emailEl.disabled = true;
+        btn.style.display = 'none';
+      } else {
+        msgEl.textContent = '⚠ ' + (data.error || 'Erro ao inscrever. Tente novamente.');
+        btn.textContent  = 'Inscrever →';
+        btn.disabled     = false;
+      }
+    } catch (err) {
+      msgEl.textContent = '⚠ Falha na conexão. Tente novamente.';
+      btn.textContent  = 'Inscrever →';
+      btn.disabled     = false;
+    }
+  }
+
+  // ── CONTACT FORM ─────────────────────────────────────────
+  async function submitForm() {
+    const name    = document.getElementById('fName').value.trim();
+    const email   = document.getElementById('fEmail').value.trim();
+    const msg     = document.getElementById('fMsg').value.trim();
+    const company = document.getElementById('fCompany').value.trim();
+    const phone   = document.getElementById('fPhone').value.trim();
+    const type    = document.getElementById('fType').value;
+    const submitBtn = document.getElementById('submitBtn');
+
+    if (!name || !email || !msg) {
+      alert('Por favor preencha os campos obrigatórios: Nome, E-mail e Mensagem.');
+      return;
+    }
+
+    submitBtn.textContent = 'Enviando…';
+    submitBtn.disabled    = true;
+
+    try {
+      const res  = await fetch('/functions/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, company, phone, type, message: msg })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        submitBtn.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        alert('⚠ ' + (data.error || 'Erro ao enviar. Tente novamente.'));
+        submitBtn.textContent = 'Enviar mensagem →';
+        submitBtn.disabled    = false;
+      }
+    } catch (err) {
+      alert('⚠ Falha na conexão. Verifique sua internet e tente novamente.');
+      submitBtn.textContent = 'Enviar mensagem →';
+      submitBtn.disabled    = false;
+    }
+  }
+
+  // Staggered tech cards
+  document.querySelectorAll('.tech-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 40) + 'ms';
+  });
+</script>
+</body>
+</html>
