@@ -1,6 +1,8 @@
 # EXSLL · Site Institucional
 **Stack:** HTML/CSS/JS + Cloudflare Pages + Cloudflare Workers + Resend + Cloudflare KV
 
+> ✅ Última atualização: Junho de 2026
+
 ---
 
 ## Estrutura do Projeto
